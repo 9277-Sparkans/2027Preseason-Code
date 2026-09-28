@@ -13,7 +13,29 @@ package frc.robot;
  * constants are needed, to reduce verbosity.
  */
 public final class Constants {
-  public static class OperatorConstants {
+  public static class OIConstants {
     public static final int kDriverControllerPort = 0;
+    public static final int kDriverTranslateStickPort = 1;
+    public static final int kDriverRotateStickPort = 2;
+    public static final int kOperatorControllerPort = 3;
+  }
+
+  public static class PositionConstants {
+    public static final int positionMotorId = 100;
+
+    public static final double positionSupplyCurrentLimit = 35.0;
+    public static final double positionStatorCurrentLimit = 35.0;
+
+    public static final double positionMaxVelocity = 5000.0;
+    public static final double positionMaxAcceleration = 10000.0;
+    public static final double positionMaxJerk = 10000.0;
+
+    public static final double positionKg = 0.1; // V overcome gravitational force
+    public static final double positionKs = 0.1; // V overcome static friction
+    public static final double positionKv = 0.1; // V/RPS increase by 1 RPS
+    public static final double positionKa = 0.1; // V/(RPS^2) increase by 1 RPS^2 (acceleration)
+    public static final double positionKp = 0.1; // V/RPS correct error (number of rotations from target)
+    public static final double positionKi = 0.0; // V/rotations correct accumulated error per rotation
+    public static final double positionKd = 0.0; // V/(RPS^2) correct error in smaller scale
   }
 }
