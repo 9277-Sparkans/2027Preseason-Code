@@ -6,12 +6,12 @@ package frc.robot;
 
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.Autos;
-import frc.robot.commands.ExampleCommand;
 import frc.robot.subsystems.ExamplePositionSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandJoystick;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 
 
 /**
@@ -52,6 +52,12 @@ public class RobotContainer {
                 .onFalse(examplePositionSubsystem.stopTurnCommand());
     joystick.x().onTrue(examplePositionSubsystem.turnNegativeCommand())
                 .onFalse(examplePositionSubsystem.stopTurnCommand());
+
+    //run sysid routines, run each exactly once in a log
+    joystick.start().and(joystick.povUp()).whileTrue(examplePositionSubsystem.sysIdQuasistatic(SysIdRoutine.Direction.kForward));
+    joystick.start().and(joystick.povDown()).whileTrue(examplePositionSubsystem.sysIdQuasistatic(SysIdRoutine.Direction.kReverse));
+    joystick.start().and(joystick.povRight()).whileTrue(examplePositionSubsystem.sysIdDynamic(SysIdRoutine.Direction.kForward));
+    joystick.start().and(joystick.povLeft()).whileTrue(examplePositionSubsystem.sysIdDynamic(SysIdRoutine.Direction.kReverse));
   }
 
   /**

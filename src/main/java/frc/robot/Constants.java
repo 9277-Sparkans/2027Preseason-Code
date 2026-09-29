@@ -26,16 +26,18 @@ public final class Constants {
     public static final double positionSupplyCurrentLimit = 35.0;
     public static final double positionStatorCurrentLimit = 35.0;
 
+    public static final double gearRatio = (1/4); //output gear/input gear
+
     public static final double positionMaxVelocity = 5000.0;
     public static final double positionMaxAcceleration = 10000.0;
     public static final double positionMaxJerk = 10000.0;
 
-    public static final double positionKg = 0.1; // V overcome gravitational force
-    public static final double positionKs = 0.1; // V overcome static friction
-    public static final double positionKv = 0.1; // V/RPS increase by 1 RPS
-    public static final double positionKa = 0.1; // V/(RPS^2) increase by 1 RPS^2 (acceleration)
-    public static final double positionKp = 0.1; // V/RPS correct error (number of rotations from target)
+    public static final double positionKg = 0.0; // V overcome gravitational force
+    public static final double positionKs = 0.15; // V overcome static friction
+    public static final double positionKv = 0.095; // V/RPS increase by 1 RPS, 0.095 for x44, 0.1175 for x60
+    public static final double positionKa = 0.009; // V/(RPS^2) increase by 1 RPS^2 (acceleration)
+    public static final double positionKp = 1.2; // V/RPS correct error (number of rotations from target)
     public static final double positionKi = 0.0; // V/rotations correct accumulated error per rotation
-    public static final double positionKd = 0.0; // V/(RPS^2) correct error in smaller scale
+    public static final double positionKd = 0.05; // V/(RPS^2) correct error in smaller scale
   }
 }

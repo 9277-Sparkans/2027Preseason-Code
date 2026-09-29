@@ -25,29 +25,29 @@ public class ExamplePositionSubsystem extends SubsystemBase {
 
   private final TalonFX positionMotor;
   private final TalonFXConfiguration positionMotorConfig;
-  public double target;
+  public double targetAngle;
   final MotionMagicVoltage m_request = new MotionMagicVoltage(0.0);
 
   private final VoltageOut sysIdControl = new VoltageOut(0);
   private final SysIdRoutine sysIdRoutine;
 
-  /** Creates a new positionSubsystem. */
+  /** Creates a new ExamplePositionSubsystem. */
   public ExamplePositionSubsystem() {
     //initialization
     positionMotor = new TalonFX(PositionConstants.positionMotorId);
     positionMotorConfig = new TalonFXConfiguration();
-    target = 0.0;
+    targetAngle = 0.0;
 
     //current limits
-    positionMotorConfig.CurrentLimits.SupplyCurrentLimit = (PositionConstants.positionSupplyCurrentLimit);
+    positionMotorConfig.CurrentLimits.SupplyCurrentLimit = (PositionConstants.positionSupplyCurrentLimit); //A current being drawn from battery, distribution of battery current to different motors
     positionMotorConfig.CurrentLimits.SupplyCurrentLimitEnable = (true);
-    positionMotorConfig.CurrentLimits.StatorCurrentLimit = (PositionConstants.positionStatorCurrentLimit);
+    positionMotorConfig.CurrentLimits.StatorCurrentLimit = (PositionConstants.positionStatorCurrentLimit); //A current running through motor
     positionMotorConfig.CurrentLimits.StatorCurrentLimitEnable = (true);
 
     //motion magic maxes
-    positionMotorConfig.MotionMagic.MotionMagicCruiseVelocity = (PositionConstants.positionMaxVelocity);
-    positionMotorConfig.MotionMagic.MotionMagicAcceleration = (PositionConstants.positionMaxAcceleration);
-    positionMotorConfig.MotionMagic.MotionMagicJerk = (PositionConstants.positionMaxJerk);
+    positionMotorConfig.MotionMagic.MotionMagicCruiseVelocity = (PositionConstants.positionMaxVelocity); //RPS
+    positionMotorConfig.MotionMagic.MotionMagicAcceleration = (PositionConstants.positionMaxAcceleration); //RPS^2
+    positionMotorConfig.MotionMagic.MotionMagicJerk = (PositionConstants.positionMaxJerk); //RPS^3
 
     //tuning values
     positionMotorConfig.Slot0.kG = PositionConstants.positionKg; //V
@@ -61,10 +61,11 @@ public class ExamplePositionSubsystem extends SubsystemBase {
     //apply config
     positionMotor.getConfigurator().apply(positionMotorConfig);
 
+    //sysid
     sysIdRoutine = new SysIdRoutine(
       new SysIdRoutine.Config(
         Volts.of(0.5).per(Second) , // Quasi - increases by 0.1 V per sec
-        Volts.of(1.5), // Dynamic - jumps to 0.5 V
+        Volts.of(0.5), // Dynamic - jumps to 0.5 V
         Seconds.of(10) // maxes at 10s
       ),
       new SysIdRoutine.Mechanism (
@@ -89,20 +90,28 @@ public class ExamplePositionSubsystem extends SubsystemBase {
   public void periodic() {
     // This method will be called once per scheduler run
   }
+  
+  @Override
+  public void simulationPeriodic() {
+    // This method will be called once per scheduler run during simulation
+  }
 
   //functions
   public void turnPositive() {
-    target += 0.5; //arbitrary number that should be changed to match position movement units
-    positionMotor.setControl(m_request.withPosition(target));
+    targetAngle += 10.0; //turn 10 degrees
+    double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
+    positionMotor.setControl(m_request.withPosition(targetPosition));
   }
 
   public void turnNegative() {
-    target -= 0.5; //arbitrary number that should be changed to match position movement units
-    positionMotor.setControl(m_request.withPosition(target));
+    targetAngle -= 10.0; //turn -10 degrees
+    double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
+    positionMotor.setControl(m_request.withPosition(targetPosition));
   }
 
   public void stopTurn() {
-    positionMotor.setControl(m_request.withPosition(target));
+    double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
+    positionMotor.setControl(m_request.withPosition(targetPosition));
   }
 
   //commands calling functions
@@ -118,11 +127,7 @@ public class ExamplePositionSubsystem extends SubsystemBase {
     return runOnce(() -> stopTurn());
   }
 
-  @Override
-  public void simulationPeriodic() {
-    // This method will be called once per scheduler run during simulation
-  }
-
+  //commands for sysid
   public Command sysIdQuasistatic ( SysIdRoutine . Direction direction ) {
   return sysIdRoutine . quasistatic ( direction ) ;
   }
