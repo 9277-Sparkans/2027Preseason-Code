@@ -40,4 +40,19 @@ public final class Constants {
     public static final double positionKi = 0.0; // V/rotations correct accumulated error per rotation
     public static final double positionKd = 0.05; // V/(RPS^2) correct error in smaller scale
   }
+
+  public static final VelocityConstants { 
+    public static final int velocityMotorId = 35
+
+    public static final double velocityKg = 0.0; // V overcome gravity
+    public static final double velocityKs = 0.05; //V overcome static friction
+    public static final double velocityKv = 0.1; //V/RPS output per unit target velocity
+    public static final double velocityKa = 0.005; //V/(RPS/s) output per unit of acceleration
+    public static final double velocityKp = 0.03; // V/RPS output per unit of error
+    public static final double velocityKi = 0.0; // V/rot output per unit integrated error (keep at zero)
+    public static final double velocityKd = 0.0; //V/(RPS^2) output per unit error derivative (keep at zero or at least very low)
+
+
+
+  }
 }
