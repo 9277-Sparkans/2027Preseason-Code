@@ -42,7 +42,7 @@ public final class Constants {
   }
 
   public static final VelocityConstants { 
-    public static final int velocityMotorId = 35
+    public static final int velocityMotorId = 35;
 
     public static final double velocityKg = 0.0; // V overcome gravity
     public static final double velocityKs = 0.05; //V overcome static friction
@@ -54,5 +54,27 @@ public final class Constants {
 
 
 
+  }
+  public static final VelocityLeaderFollowerConstants { 
+    public static final int velocityMotor1Id = 36;
+    public static final int velocityMotor2Id = 38;
+
+  }
+  public static final PositionLeaderFollowerConstants {
+    public static final int positionMotor1Id = 37;
+    public static final int positionMotor2Id = 39; 
+    public static final int encoderId = 40;
+    
+    public static final double positionKg = 0.0;
+    public static final double positionKs = 0.16;
+    public static final double positionKv = 0.095;
+    public static final double positionKa = 0.0008;
+    public static final double positionKp = 0.7;
+    public static final double positionKi = 0.0;
+    public static final double positionKd = 0.0; 
+    public static final double CruiseVelocity = 6; //RPS
+    public static final double Acceleration = 12; // RPS/S may move up to 24
+    public static final double Jerk = 0;
+    public static final double MaxCurrent = 80; 
   }
 }
