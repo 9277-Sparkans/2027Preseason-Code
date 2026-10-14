@@ -41,7 +41,7 @@ public final class Constants {
     public static final double positionKd = 0.05; // V/(RPS^2) correct error in smaller scale
   }
 
-  public static final VelocityConstants { 
+  public static class VelocityConstants { 
     public static final int velocityMotorId = 35;
 
     public static final double velocityKg = 0.0; // V overcome gravity
@@ -55,12 +55,12 @@ public final class Constants {
 
 
   }
-  public static final VelocityLeaderFollowerConstants { 
+  public static class VelocityLeaderFollowerConstants { 
     public static final int velocityMotor1Id = 36;
     public static final int velocityMotor2Id = 38;
 
   }
-  public static final PositionLeaderFollowerConstants {
+  public static class PositionLeaderFollowerConstants {
     public static final int positionMotor1Id = 37;
     public static final int positionMotor2Id = 39; 
     public static final int encoderId = 40;

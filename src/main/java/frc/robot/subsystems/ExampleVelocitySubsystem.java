@@ -4,7 +4,7 @@ import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 import static edu.wpi.first.units.Units.Rotations;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
-import static edu.wpi.first.units.Units.Second3;
+import static edu.wpi.first.units.Units.Second;
 
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -22,12 +22,12 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants.VelocityConstants;
 
-public final ExampleVelocitySubsystem extends SubsystemBase{
+public class ExampleVelocitySubsystem extends SubsystemBase{
 
     private final TalonFX velocityMotor = new TalonFX(VelocityConstants.velocityMotorId);
     private final MotionMagicVelocityVoltage request = new MotionMagicVelocityVoltage(0).withSlot(0).withAcceleration(120);
     private final VoltageOut voltageOut = new VoltageOut(2.0); //controls how much voltage is given to the motor
-    public final VoltageOut systIdOut = new VoltageOut(0);
+    public final VoltageOut sysIdControl = new VoltageOut(0);
     private final SysIdRoutine sysIdRoutine;
 
 
@@ -36,13 +36,13 @@ public final ExampleVelocitySubsystem extends SubsystemBase{
         TalonFXConfiguration config = new TalonFXConfiguration(); //create motor configuration
 
         //configure velocity tuning 
-        config.Slot0.Kg = VelocityConstants.velocityKg;
-        config.Slot0.Ks = VelocityConstants.velocityKs;
-        config.Slot0.Kv = VelocityConstants.velocityKv;
-        config.Slot0.Ka = VelocityConstants.velocityKa;
-        config.Slot0.Kp = VelocityConstants.velocityKp;
-        config.Slot0.Ki = VelocityConstants.velocityKi;
-        config.Slot0.Kd = VelocityConstants.velocityKd;
+        config.Slot0.kG = VelocityConstants.velocityKg;
+        config.Slot0.kS = VelocityConstants.velocityKs;
+        config.Slot0.kV = VelocityConstants.velocityKv;
+        config.Slot0.kA = VelocityConstants.velocityKa;
+        config.Slot0.kP = VelocityConstants.velocityKp;
+        config.Slot0.kI = VelocityConstants.velocityKi;
+        config.Slot0.kD = VelocityConstants.velocityKd;
 
 
         config.CurrentLimits.StatorCurrentLimit = 80; //limits current to motor
@@ -61,7 +61,7 @@ public final ExampleVelocitySubsystem extends SubsystemBase{
 
             new SysIdRoutine.Mechanism(
                 (Voltage volts) -> {
-                    velocityMotor.setControl(sysIdControl.withOutputs(volts.in(Volts)));
+                    velocityMotor.setControl(sysIdControl.withOutput(volts.in(Volts)));
 
                 },
                 (SysIdRoutineLog log) -> {
@@ -89,10 +89,10 @@ public final ExampleVelocitySubsystem extends SubsystemBase{
     public boolean atTargetRPS(double targetRPS, double tolerance){
         return Math.abs(velocityMotor.getVelocity().getValueAsDouble() - targetRPS) < tolerance;
     }
-    public command sysIdQuasistatic(SysIdRoutine.Direction direction){
+    public Command sysIdQuasistatic(SysIdRoutine.Direction direction){
         return sysIdRoutine.quasistatic(direction);
     }
-    public command sysIdDynamic(SysIdRoutine.Direction direction){
+    public Command sysIdDynamic(SysIdRoutine.Direction direction){
         return sysIdRoutine.dynamic(direction);
     }
 
