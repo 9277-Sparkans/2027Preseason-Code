@@ -7,6 +7,9 @@ package frc.robot;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.Autos;
 import frc.robot.subsystems.ExamplePositionSubsystem;
+import frc.robot.subsystems.ExampleVelocitySubsystem;
+import frc.robot.subsystems.ExampleLeaderFollowerPositionSubsystem;
+import frc.robot.subsystems.ExampleLeaderFollowerVelocitySubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandJoystick;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -23,6 +26,9 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final ExamplePositionSubsystem examplePositionSubsystem = new ExamplePositionSubsystem();
+  private final ExampleVelocitySubsystem exampleVelocitySubsystem = new ExampleVelocitySubsystem();
+  private final ExampleLeaderFollowerPositionSubsystem exampleLeaderFollowerPositionSubsystem = new ExampleLeaderFollowerPositionSubsystem();
+  private final ExampleLeaderFollowerVelocitySubsystem exampleLeaderFollowerVelocitySubsystem = new ExampleLeaderFollowerVelocitySubsystem();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController joystick = new CommandXboxController(OIConstants.kDriverControllerPort);

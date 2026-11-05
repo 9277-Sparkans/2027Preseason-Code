@@ -21,7 +21,7 @@ public final class Constants {
   }
 
   public static class PositionConstants {
-    public static final int positionMotorId = 100;
+    public static final int positionMotorId = 37;
 
     public static final double positionSupplyCurrentLimit = 35.0;
     public static final double positionStatorCurrentLimit = 35.0;
@@ -43,7 +43,13 @@ public final class Constants {
 
   public static class VelocityConstants { 
     public static final int velocityMotorId = 35;
-
+    public static final double velocitySupplyCurrentLimit = 35.0;
+    public static final double velocityStatorCurrentLimit = 35.0;
+    public static final double gearRatio = (1/4); //output gear/input gear
+    public static final double velocityMaxVelocity = 5000.0;
+    public static final double velocityMaxAcceleration = 10000.0;
+    public static final double velocityMaxJerk = 10000.0;
+    
     public static final double velocityKg = 0.0; // V overcome gravity
     public static final double velocityKs = 0.05; //V overcome static friction
     public static final double velocityKv = 0.1; //V/RPS output per unit target velocity
@@ -72,9 +78,9 @@ public final class Constants {
     public static final double positionKp = 0.7;
     public static final double positionKi = 0.0;
     public static final double positionKd = 0.0; 
-    public static final double CruiseVelocity = 6; //RPS
-    public static final double Acceleration = 12; // RPS/S may move up to 24
-    public static final double Jerk = 0;
-    public static final double MaxCurrent = 80; 
+    public static final double cruiseVelocity = 6; //RPS
+    public static final double maxAcceleration = 12; // RPS/S may move up to 24
+    public static final double maxJerk = 0;
+    public static final double currentLimit = 80; 
   }
 }

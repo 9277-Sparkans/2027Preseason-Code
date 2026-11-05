@@ -15,7 +15,7 @@ import com.ctre.phoenix6.signals.GravityTypeValue;
 
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.generated.Constants.PositionLeaderFollowerConstants;
+import frc.robot.Constants.PositionLeaderFollowerConstants;
 
 
 public class ExampleLeaderFollowerPositionSubsystem extends SubsystemBase{
@@ -28,19 +28,19 @@ public class ExampleLeaderFollowerPositionSubsystem extends SubsystemBase{
 
     public ExampleLeaderFollowerPositionSubsystem(){
         TalonFXConfiguration config = new TalonFXConfiguration();
-        config.MotionMagic.MotionMagicAcceleration = PositionLeaderFollowerConstants.Acceleration;
-        config.MotionMagic.MotionMagicCruiseVelocity = PositionLeaderFollowerConstants.CruiseVelocity;
-        config.MotionMagic.MotionMagicJerk = PositionLeaderFollowerConstants.HingeConstants.Jerk;
+        config.MotionMagic.MotionMagicAcceleration = PositionLeaderFollowerConstants.maxAcceleration;
+        config.MotionMagic.MotionMagicCruiseVelocity = PositionLeaderFollowerConstants.cruiseVelocity;
+        config.MotionMagic.MotionMagicJerk = PositionLeaderFollowerConstants.maxJerk;
         config.Slot0.kG = PositionLeaderFollowerConstants.positionKg;
         config.Slot0.kS = PositionLeaderFollowerConstants.positionKs;
         config.Slot0.kV = PositionLeaderFollowerConstants.positionKv;
         config.Slot0.kP = PositionLeaderFollowerConstants.positionKp;
         config.Slot0.kI = PositionLeaderFollowerConstants.positionKi;
         config.Slot0.kD = PositionLeaderFollowerConstants.positionKd;
-        config.Feedback.FeedbackRemoteSensorID = PositionLeaderFollowerConstants.encoderID;
+        config.Feedback.FeedbackRemoteSensorID = PositionLeaderFollowerConstants.encoderId;
         config.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.RemoteCANcoder;
         config.Feedback.RotorToSensorRatio = 12;
-        config.CurrentLimits.StatorCurrentLimit = PositionLeaderFollowerConstants.MaxCurrent;
+        config.CurrentLimits.StatorCurrentLimit = PositionLeaderFollowerConstants.currentLimit;
         config.CurrentLimits.StatorCurrentLimitEnable = true; 
         config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
 
