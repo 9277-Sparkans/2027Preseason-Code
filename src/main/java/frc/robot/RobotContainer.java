@@ -33,7 +33,7 @@ public class RobotContainer {
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController joystick = new CommandXboxController(OIConstants.kDriverControllerPort);
   public final CommandJoystick translateStick = new CommandJoystick(OIConstants.kDriverTranslateStickPort);
-        public final CommandJoystick rotateStick = new CommandJoystick(OIConstants.kDriverRotateStickPort);
+  public final CommandJoystick rotateStick = new CommandJoystick(OIConstants.kDriverRotateStickPort);
 
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */

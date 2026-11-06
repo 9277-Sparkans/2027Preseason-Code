@@ -16,6 +16,7 @@ import static edu.wpi.first.units.Units.Volts;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import frc.robot.Constants.PositionConstants;
 
@@ -58,6 +59,9 @@ public class ExamplePositionSubsystem extends SubsystemBase {
     positionMotorConfig.Slot0.kI = PositionConstants.positionKi; //V/rotations
     positionMotorConfig.Slot0.kD = PositionConstants.positionKd; //V/(RPS^2)
 
+    //state when motor has no commands
+    positionMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake; //keep position, resistance added (not too effective, use default commands for effective position holding)
+    
     //apply config
     positionMotor.getConfigurator().apply(positionMotorConfig);
 
