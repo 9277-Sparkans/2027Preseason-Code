@@ -6,6 +6,7 @@ import static edu.wpi.first.units.Units.Rotations;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 import static edu.wpi.first.units.Units.Second;
 
+import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
@@ -29,7 +30,7 @@ private final TalonFX positionMotor1;
   public double targetAngle;
   final MotionMagicVoltage m_request = new MotionMagicVoltage(0.0);
 
-  private final VoltageOut sysIdControl = new VoltageOut(0);
+  private final VoltageOut m_voltReq = new VoltageOut(0);
   private final SysIdRoutine sysIdRoutine;
 
 public ExampleLeaderFollowerPositionSubsystem(){
@@ -67,27 +68,19 @@ public ExampleLeaderFollowerPositionSubsystem(){
 
   positionMotor2.setControl(new Follower(PositionLeaderFollowerConstants.positionMotor1Id, MotorAlignmentValue.Opposed)); //will needs to figure out for specific instances if motors go in same direction or opposite direction
 
-  sysIdRoutine = new SysIdRoutine( 
-      new SysIdRoutine.Config(
-          Volts.of(0.5).per(Second), //Quasistatic V/second
-          Volts.of(5), //0-7v dynamic test
-          Seconds.of(10) // max 10 seconds/test
-      ),
-      new SysIdRoutine.Mechanism (
-  (Voltage volts) -> {
-    positionMotor1.setControl(sysIdControl.withOutput(volts.in(Volts)));
-  },
-  (SysIdRoutineLog log) -> {
-    log.motor("positionMotor1")
-      .voltage(Volts.of(positionMotor1.getMotorVoltage().
-        getValueAsDouble()))
-      .angularPosition (Rotations.of(positionMotor1.getPosition().
-        getValueAsDouble()))
-      .angularVelocity(RotationsPerSecond.of(positionMotor1.
-        getVelocity().getValueAsDouble()));
-  },
-  this
-  )
+  sysIdRoutine = new SysIdRoutine(
+    new SysIdRoutine.Config(
+      null,        // Use default ramp rate (1 V/s)
+      Volts.of(4), // Reduce dynamic step voltage to 4 to prevent brownout
+      null,        // Use default timeout (10 s)
+                  // Log state with Phoenix SignalLogger class
+      (state) -> SignalLogger.writeString("LeadFollowPosition-Motor", state.toString())
+    ),
+    new SysIdRoutine.Mechanism(
+      (volts) -> positionMotor1.setControl(m_voltReq.withOutput(volts.in(Volts))),
+      null,
+      this
+    )
   );
 }
 

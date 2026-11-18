@@ -13,6 +13,7 @@ import static edu.wpi.first.units.Units.Second;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
+import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -29,7 +30,7 @@ public class ExamplePositionSubsystem extends SubsystemBase {
   public double targetAngle;
   final MotionMagicVoltage m_request = new MotionMagicVoltage(0.0);
 
-  private final VoltageOut sysIdControl = new VoltageOut(0);
+  private final VoltageOut m_voltReq = new VoltageOut(0);
   private final SysIdRoutine sysIdRoutine;
 
   /** Creates a new ExamplePositionSubsystem. */
@@ -67,76 +68,69 @@ public class ExamplePositionSubsystem extends SubsystemBase {
 
     //sysid
     sysIdRoutine = new SysIdRoutine(
-      new SysIdRoutine.Config(
-        Volts.of(0.5).per(Second) , // Quasi - increases by 0.1 V per sec
-        Volts.of(0.5), // Dynamic - jumps to 0.5 V
-        Seconds.of(10) // maxes at 10s
-      ),
-      new SysIdRoutine.Mechanism (
-        (Voltage volts) -> {
-          positionMotor.setControl(sysIdControl.withOutput(volts.in(Volts)));
-        },
-        (SysIdRoutineLog log) -> {
-          log.motor("Position-Motor")
-            .voltage(Volts.of(positionMotor.getMotorVoltage().
-              getValueAsDouble()))
-            .angularPosition (Rotations.of(positionMotor.getPosition().
-              getValueAsDouble()))
-            .angularVelocity(RotationsPerSecond.of(positionMotor.
-              getVelocity().getValueAsDouble()));
-        },
-        this
-      )
+        new SysIdRoutine.Config(
+            null,        // Use default ramp rate (1 V/s)
+            Volts.of(4), // Reduce dynamic step voltage to 4 to prevent brownout
+            null,        // Use default timeout (10 s)
+                        // Log state with Phoenix SignalLogger class
+            (state) -> SignalLogger.writeString("Position-Motor", state.toString())
+        ),
+        new SysIdRoutine.Mechanism(
+            (volts) -> positionMotor.setControl(m_voltReq.withOutput(volts.in(Volts))),
+            null,
+            this
+        )
     );
-  }
+}
 
-  @Override
-  public void periodic() {
-    // This method will be called once per scheduler run
-  }
-  
-  @Override
-  public void simulationPeriodic() {
-    // This method will be called once per scheduler run during simulation
-  }
 
-  //functions
-  public void turnPositive() {
-    targetAngle += 10.0; //turn 10 degrees
-    double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
-    positionMotor.setControl(m_request.withPosition(targetPosition));
-  }
+@Override
+public void periodic() {
+  // This method will be called once per scheduler run
+}
 
-  public void turnNegative() {
-    targetAngle -= 10.0; //turn -10 degrees
-    double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
-    positionMotor.setControl(m_request.withPosition(targetPosition));
-  }
+@Override
+public void simulationPeriodic() {
+  // This method will be called once per scheduler run during simulation
+}
 
-  public void stopTurn() {
-    double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
-    positionMotor.setControl(m_request.withPosition(targetPosition));
-  }
+//functions
+public void turnPositive() {
+  targetAngle += 10.0; //turn 10 degrees
+  double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
+  positionMotor.setControl(m_request.withPosition(targetPosition));
+}
 
-  //commands calling functions
-  public Command turnPositiveCommand() {
-    return runOnce(() -> turnPositive());
-  }
+public void turnNegative() {
+  targetAngle -= 10.0; //turn -10 degrees
+  double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
+  positionMotor.setControl(m_request.withPosition(targetPosition));
+}
 
-  public Command turnNegativeCommand() {
-    return runOnce(() -> turnNegative());
-  }
+public void stopTurn() {
+  double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
+  positionMotor.setControl(m_request.withPosition(targetPosition));
+}
 
-  public Command stopTurnCommand() {
-    return runOnce(() -> stopTurn());
-  }
+//commands calling functions
+public Command turnPositiveCommand() {
+  return runOnce(() -> turnPositive());
+}
 
-  //commands for sysid
-  public Command sysIdQuasistatic ( SysIdRoutine . Direction direction ) {
-  return sysIdRoutine . quasistatic ( direction ) ;
-  }
- 
-  public Command sysIdDynamic ( SysIdRoutine . Direction direction ) {
-    return sysIdRoutine . dynamic ( direction ) ;
-  }
+public Command turnNegativeCommand() {
+  return runOnce(() -> turnNegative());
+}
+
+public Command stopTurnCommand() {
+  return runOnce(() -> stopTurn());
+}
+
+//commands for sysid
+public Command sysIdQuasistatic ( SysIdRoutine . Direction direction ) {
+return sysIdRoutine . quasistatic ( direction ) ;
+}
+
+public Command sysIdDynamic ( SysIdRoutine . Direction direction ) {
+  return sysIdRoutine . dynamic ( direction ) ;
+}
 }

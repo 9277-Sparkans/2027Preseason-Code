@@ -6,7 +6,7 @@ import static edu.wpi.first.units.Units.Rotations;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 import static edu.wpi.first.units.Units.Second;
 
-
+import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
@@ -30,7 +30,7 @@ public class ExampleLeaderFollowerVelocitySubsystem extends SubsystemBase{
   private final TalonFXConfiguration velocityMotor1Config;
   final MotionMagicVelocityVoltage m_request = new MotionMagicVelocityVoltage(0.0);
 
-  private final VoltageOut sysIdControl = new VoltageOut(0);
+  private final VoltageOut m_voltReq = new VoltageOut(0);
   private final SysIdRoutine sysIdRoutine;
 
 public ExampleLeaderFollowerVelocitySubsystem(){
@@ -67,44 +67,36 @@ public ExampleLeaderFollowerVelocitySubsystem(){
 
   velocityMotor2.setControl(new Follower(VelocityLeaderFollowerConstants.velocityMotor1Id, MotorAlignmentValue.Opposed)); //will needs to figure out for specific instances if motors go in same direction or opposite direction
 
-  sysIdRoutine = new SysIdRoutine( 
-      new SysIdRoutine.Config(
-          Volts.of(0.5).per(Second), //Quasistatic V/second
-          Volts.of(5), //0-7v dynamic test
-          Seconds.of(10) // max 10 seconds/test
-      ),
-      new SysIdRoutine.Mechanism (
-  (Voltage volts) -> {
-    velocityMotor1.setControl(sysIdControl.withOutput(volts.in(Volts)));
-  },
-  (SysIdRoutineLog log) -> {
-    log.motor("velocityMotor1")
-      .voltage(Volts.of(velocityMotor1.getMotorVoltage().
-        getValueAsDouble()))
-      .angularPosition (Rotations.of(velocityMotor1.getPosition().
-        getValueAsDouble()))
-      .angularVelocity(RotationsPerSecond.of(velocityMotor1.
-        getVelocity().getValueAsDouble()));
-  },
-  this
-  )
+  sysIdRoutine = new SysIdRoutine(
+    new SysIdRoutine.Config(
+      null,        // Use default ramp rate (1 V/s)
+      Volts.of(4), // Reduce dynamic step voltage to 4 to prevent brownout
+      null,        // Use default timeout (10 s)
+                  // Log state with Phoenix SignalLogger class
+      (state) -> SignalLogger.writeString("LeadFollowVelocity-Motor", state.toString())
+    ),
+    new SysIdRoutine.Mechanism(
+      (volts) -> velocityMotor1.setControl(m_voltReq.withOutput(volts.in(Volts))),
+      null,
+      this
+    )
   );
 }
 
-  public void spinAtVelocity(double rps){
-      velocityMotor1.setControl(m_request.withVelocity(rps));
-  
-  }
-  public void stopSpin(){
-      velocityMotor1.set(0);
-  }
-  public boolean atTargetRPS(double targetRPS, double tolerance){
-      return Math.abs(velocityMotor1.getVelocity().getValueAsDouble() - targetRPS) < tolerance;
-  }
-  public Command sysIdQuasistatic(SysIdRoutine.Direction direction){
-      return sysIdRoutine.quasistatic(direction);
-  }
-  public Command sysIdDynamic(SysIdRoutine.Direction direction){
-      return sysIdRoutine.dynamic(direction);
-  }
+public void spinAtVelocity(double rps){
+    velocityMotor1.setControl(m_request.withVelocity(rps));
+
+}
+public void stopSpin(){
+    velocityMotor1.set(0);
+}
+public boolean atTargetRPS(double targetRPS, double tolerance){
+    return Math.abs(velocityMotor1.getVelocity().getValueAsDouble() - targetRPS) < tolerance;
+}
+public Command sysIdQuasistatic(SysIdRoutine.Direction direction){
+    return sysIdRoutine.quasistatic(direction);
+}
+public Command sysIdDynamic(SysIdRoutine.Direction direction){
+    return sysIdRoutine.dynamic(direction);
+}
 }
