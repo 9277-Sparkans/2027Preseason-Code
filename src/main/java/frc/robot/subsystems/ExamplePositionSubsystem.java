@@ -40,9 +40,10 @@ public class ExamplePositionSubsystem extends SubsystemBase {
     positionMotorConfig = new TalonFXConfiguration();
     targetAngle = 0.0;
 
+    //sets gear ratio !!! ANY COMMAND TO MOTOR WILL AFFECT MECHANISM !!! 10 rotation means 10 rotation of the arm/turret/etc
+    positionMotorConfig.Feedback.SensorToMechanismRatio = (PositionConstants.gearRatio); //output gear/input gear
+
     //current limits
-    positionMotorConfig.CurrentLimits.SupplyCurrentLimit = (PositionConstants.positionSupplyCurrentLimit); //A current being drawn from battery, distribution of battery current to different motors
-    positionMotorConfig.CurrentLimits.SupplyCurrentLimitEnable = (true);
     positionMotorConfig.CurrentLimits.StatorCurrentLimit = (PositionConstants.positionStatorCurrentLimit); //A current running through motor
     positionMotorConfig.CurrentLimits.StatorCurrentLimitEnable = (true);
 
@@ -97,19 +98,16 @@ public void simulationPeriodic() {
 //functions
 public void turnPositive() {
   targetAngle += 10.0; //turn 10 degrees
-  double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
-  positionMotor.setControl(m_request.withPosition(targetPosition));
+  positionMotor.setControl(m_request.withPosition(targetAngle));
 }
 
 public void turnNegative() {
   targetAngle -= 10.0; //turn -10 degrees
-  double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
-  positionMotor.setControl(m_request.withPosition(targetPosition));
+  positionMotor.setControl(m_request.withPosition(targetAngle));
 }
 
 public void stopTurn() {
-  double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
-  positionMotor.setControl(m_request.withPosition(targetPosition));
+  positionMotor.setControl(m_request.withPosition(targetAngle));
 }
 
 //commands calling functions

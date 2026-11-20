@@ -21,7 +21,6 @@ import edu.wpi.first.wpilibj.sysid.SysIdRoutineLog;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants.VelocityLeaderFollowerConstants;
-import frc.robot.Constants.VelocityConstants;
 
 public class ExampleLeaderFollowerVelocitySubsystem extends SubsystemBase{
   private final TalonFX velocityMotor1;
@@ -38,25 +37,26 @@ public ExampleLeaderFollowerVelocitySubsystem(){
   velocityMotor2 = new TalonFX(VelocityLeaderFollowerConstants.velocityMotor2Id);
   velocityMotor1Config = new TalonFXConfiguration();
 
+  //sets gear ratio !!! ANY COMMAND TO MOTOR WILL AFFECT MECHANISM !!! 10 rotation means 10 rotation of the arm/turret/etc
+  velocityMotor1Config.Feedback.SensorToMechanismRatio = (VelocityLeaderFollowerConstants.gearRatio); //output gear/input gear
+
   //current limits
-  velocityMotor1Config.CurrentLimits.SupplyCurrentLimit = (VelocityConstants.velocitySupplyCurrentLimit); //A current being drawn from battery, distribution of battery current to different motors
-  velocityMotor1Config.CurrentLimits.SupplyCurrentLimitEnable = (true);
-  velocityMotor1Config.CurrentLimits.StatorCurrentLimit = (VelocityConstants.velocityStatorCurrentLimit); //A current running through motor
+  velocityMotor1Config.CurrentLimits.StatorCurrentLimit = (VelocityLeaderFollowerConstants.velocityLeaderFollowerStatorCurrentLimit); //A current running through motor
   velocityMotor1Config.CurrentLimits.StatorCurrentLimitEnable = (true);
 
   //motion magic maxes
-  velocityMotor1Config.MotionMagic.MotionMagicCruiseVelocity = (VelocityConstants.velocityMaxVelocity); //RPS
-  velocityMotor1Config.MotionMagic.MotionMagicAcceleration = (VelocityConstants.velocityMaxAcceleration); //RPS^2
-  velocityMotor1Config.MotionMagic.MotionMagicJerk = (VelocityConstants.velocityMaxJerk); //RPS^3
+  velocityMotor1Config.MotionMagic.MotionMagicCruiseVelocity = (VelocityLeaderFollowerConstants.velocityLeaderFollowerMaxVelocity); //RPS
+  velocityMotor1Config.MotionMagic.MotionMagicAcceleration = (VelocityLeaderFollowerConstants.velocityLeaderFollowerMaxAcceleration); //RPS^2
+  velocityMotor1Config.MotionMagic.MotionMagicJerk = (VelocityLeaderFollowerConstants.velocityLeaderFollowerMaxJerk); //RPS^3
 
   //tuning values
-  velocityMotor1Config.Slot0.kG = VelocityConstants.velocityKg; //V
-  velocityMotor1Config.Slot0.kS = VelocityConstants.velocityKs; //V
-  velocityMotor1Config.Slot0.kV = VelocityConstants.velocityKv; //V/RPS
-  velocityMotor1Config.Slot0.kA = VelocityConstants.velocityKa; //V/(RPS^2)
-  velocityMotor1Config.Slot0.kP = VelocityConstants.velocityKp; //V/RPS
-  velocityMotor1Config.Slot0.kI = VelocityConstants.velocityKi; //V/rotations
-  velocityMotor1Config.Slot0.kD = VelocityConstants.velocityKd; //V/(RPS^2)
+  velocityMotor1Config.Slot0.kG = VelocityLeaderFollowerConstants.velocityLeaderFollowerKg; //V
+  velocityMotor1Config.Slot0.kS = VelocityLeaderFollowerConstants.velocityLeaderFollowerKs; //V
+  velocityMotor1Config.Slot0.kV = VelocityLeaderFollowerConstants.velocityLeaderFollowerKv; //V/RPS
+  velocityMotor1Config.Slot0.kA = VelocityLeaderFollowerConstants.velocityLeaderFollowerKa; //V/(RPS^2)
+  velocityMotor1Config.Slot0.kP = VelocityLeaderFollowerConstants.velocityLeaderFollowerKp; //V/RPS
+  velocityMotor1Config.Slot0.kI = VelocityLeaderFollowerConstants.velocityLeaderFollowerKi; //V/rotations
+  velocityMotor1Config.Slot0.kD = VelocityLeaderFollowerConstants.velocityLeaderFollowerKd; //V/(RPS^2)
   //state when motor has no commands
   velocityMotor1Config.MotorOutput.NeutralMode = NeutralModeValue.Coast; //spin freely, no added resistance
 

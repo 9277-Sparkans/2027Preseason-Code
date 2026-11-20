@@ -39,25 +39,26 @@ public ExampleLeaderFollowerPositionSubsystem(){
   positionMotor1Config = new TalonFXConfiguration();
   targetAngle = 0.0;
 
+  //sets gear ratio !!! ANY COMMAND TO MOTOR WILL AFFECT MECHANISM !!! 10 rotation means 10 rotation of the arm/turret/etc
+  positionMotor1Config.Feedback.SensorToMechanismRatio = (PositionLeaderFollowerConstants.gearRatio); //output gear/input gear
+
   //current limits
-  positionMotor1Config.CurrentLimits.SupplyCurrentLimit = (PositionLeaderFollowerConstants.currentLimit); //A current being drawn from battery, distribution of battery current to different motors
-  positionMotor1Config.CurrentLimits.SupplyCurrentLimitEnable = (true);
-  positionMotor1Config.CurrentLimits.StatorCurrentLimit = (PositionLeaderFollowerConstants.statorCurrentLimit); //A current running through motor
+  positionMotor1Config.CurrentLimits.StatorCurrentLimit = (PositionLeaderFollowerConstants.positionLeaderFollowerStatorCurrentLimit); //A current running through motor
   positionMotor1Config.CurrentLimits.StatorCurrentLimitEnable = (true);
 
   //motion magic maxes
-  positionMotor1Config.MotionMagic.MotionMagicCruiseVelocity = (PositionLeaderFollowerConstants.maxVelocity); //RPS
-  positionMotor1Config.MotionMagic.MotionMagicAcceleration = (PositionLeaderFollowerConstants.maxAcceleration); //RPS^2
-  positionMotor1Config.MotionMagic.MotionMagicJerk = (PositionLeaderFollowerConstants.maxJerk); //RPS^3
+  positionMotor1Config.MotionMagic.MotionMagicCruiseVelocity = (PositionLeaderFollowerConstants.positionLeaderFollowerMaxVelocity); //RPS
+  positionMotor1Config.MotionMagic.MotionMagicAcceleration = (PositionLeaderFollowerConstants.positionLeaderFollowerMaxAcceleration); //RPS^2
+  positionMotor1Config.MotionMagic.MotionMagicJerk = (PositionLeaderFollowerConstants.positionLeaderFollowerMaxJerk); //RPS^3
 
   //tuning values
-  positionMotor1Config.Slot0.kG = PositionLeaderFollowerConstants.positionKg; //V
-  positionMotor1Config.Slot0.kS = PositionLeaderFollowerConstants.positionKs; //V
-  positionMotor1Config.Slot0.kV = PositionLeaderFollowerConstants.positionKv; //V/RPS
-  positionMotor1Config.Slot0.kA = PositionLeaderFollowerConstants.positionKa; //V/(RPS^2)
-  positionMotor1Config.Slot0.kP = PositionLeaderFollowerConstants.positionKp; //V/RPS
-  positionMotor1Config.Slot0.kI = PositionLeaderFollowerConstants.positionKi; //V/rotations
-  positionMotor1Config.Slot0.kD = PositionLeaderFollowerConstants.positionKd; //V/(RPS^2)
+  positionMotor1Config.Slot0.kG = PositionLeaderFollowerConstants.positionLeaderFollowerKg; //V
+  positionMotor1Config.Slot0.kS = PositionLeaderFollowerConstants.positionLeaderFollowerKs; //V
+  positionMotor1Config.Slot0.kV = PositionLeaderFollowerConstants.positionLeaderFollowerKv; //V/RPS
+  positionMotor1Config.Slot0.kA = PositionLeaderFollowerConstants.positionLeaderFollowerKa; //V/(RPS^2)
+  positionMotor1Config.Slot0.kP = PositionLeaderFollowerConstants.positionLeaderFollowerKp; //V/RPS
+  positionMotor1Config.Slot0.kI = PositionLeaderFollowerConstants.positionLeaderFollowerKi; //V/rotations
+  positionMotor1Config.Slot0.kD = PositionLeaderFollowerConstants.positionLeaderFollowerKd; //V/(RPS^2)
   //state when motor has no commands
   positionMotor1Config.MotorOutput.NeutralMode = NeutralModeValue.Coast; //spin freely, no added resistance
 

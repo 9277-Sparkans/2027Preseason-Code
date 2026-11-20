@@ -21,15 +21,14 @@ public final class Constants {
   }
 
   public static class PositionConstants {
-    public static final int positionMotorId = 37;
+    public static final int positionMotorId = 30;
 
-    public static final double positionSupplyCurrentLimit = 35.0;
-    public static final double positionStatorCurrentLimit = 35.0;
+    public static final double positionStatorCurrentLimit = 30.0;
 
-    public static final double gearRatio = (1/4); //output gear/input gear
+    public static final double gearRatio = (1.0/4.0); //output gear/input gear
 
-    public static final double positionMaxVelocity = 5000.0;
-    public static final double positionMaxAcceleration = 10000.0;
+    public static final double positionMaxVelocity = 100.0;
+    public static final double positionMaxAcceleration = 1000.0;
     public static final double positionMaxJerk = 10000.0;
 
     public static final double positionKg = 0.0; // V overcome gravitational force
@@ -42,12 +41,12 @@ public final class Constants {
   }
 
   public static class VelocityConstants { 
-    public static final int velocityMotorId = 35;
-    public static final double velocitySupplyCurrentLimit = 35.0;
-    public static final double velocityStatorCurrentLimit = 35.0;
-    public static final double gearRatio = (1/4); //output gear/input gear
-    public static final double velocityMaxVelocity = 5000.0;
-    public static final double velocityMaxAcceleration = 10000.0;
+    public static final int velocityMotorId = 31;
+
+    public static final double velocityStatorCurrentLimit = 40.0;
+    public static final double gearRatio = (1.0/4.0); //output gear/input gear
+    public static final double velocityMaxVelocity = 100.0;
+    public static final double velocityMaxAcceleration = 1000.0;
     public static final double velocityMaxJerk = 10000.0;
     
     public static final double velocityKg = 0.0; // V overcome gravity
@@ -58,32 +57,47 @@ public final class Constants {
     public static final double velocityKi = 0.0; // V/rot output per unit integrated error (keep at zero)
     public static final double velocityKd = 0.0; //V/(RPS^2) output per unit error derivative (keep at zero or at least very low)
 
-
-
   }
-  public static class VelocityLeaderFollowerConstants { 
-    public static final int velocityMotor1Id = 36;
-    public static final int velocityMotor2Id = 38;
-
-  }
+  
   public static class PositionLeaderFollowerConstants {
-    public static final int positionMotor1Id = 37;
-    public static final int positionMotor2Id = 39; 
+    public static final int positionMotor1Id = 32;
+    public static final int positionMotor2Id = 33;
     public static final int encoderId = 40;
-    
-    public static final double positionKg = 0.0;
-    public static final double positionKs = 0.16;
-    public static final double positionKv = 0.095;
-    public static final double positionKa = 0.0008;
-    public static final double positionKp = 0.7;
-    public static final double positionKi = 0.0;
-    public static final double positionKd = 0.0; 
-    public static final double cruiseVelocity = 6; //RPS
-    public static final double maxAcceleration = 12; // RPS/S may move up to 24
-    public static final double maxJerk = 0;
-    public static final double currentLimit = 80; 
-    public static final double statorCurrentLimit = 35.0;
-    public static final double maxVelocity = 5000.0;
-    public static final double gearRatio = (1/4);
+
+    public static final double positionLeaderFollowerStatorCurrentLimit = 30.0;
+    public static final double gearRatio = (1.0/4.0);
+    public static final double positionLeaderFollowerMaxVelocity = 100.0; //RPS
+    public static final double positionLeaderFollowerMaxAcceleration = 1000.0; // RPS/S
+    public static final double positionLeaderFollowerMaxJerk = 10000.0;
+
+    public static final double positionLeaderFollowerKg = 0.0;
+    public static final double positionLeaderFollowerKs = 0.16;
+    public static final double positionLeaderFollowerKv = 0.095;
+    public static final double positionLeaderFollowerKa = 0.0008;
+    public static final double positionLeaderFollowerKp = 0.7;
+    public static final double positionLeaderFollowerKi = 0.0;
+    public static final double positionLeaderFollowerKd = 0.0; 
+
   }
+
+  public static class VelocityLeaderFollowerConstants { 
+    public static final int velocityMotor1Id = 32;
+    public static final int velocityMotor2Id = 33; 
+    public static final int encoderId = 41;
+
+    public static final double velocityLeaderFollowerStatorCurrentLimit = 40.0;
+    public static final double gearRatio = (1.0/4.0);
+    public static final double velocityLeaderFollowerMaxVelocity = 100.0; //RPS
+    public static final double velocityLeaderFollowerMaxAcceleration = 1000.0; // RPS/S
+    public static final double velocityLeaderFollowerMaxJerk = 10000.0;
+
+    public static final double velocityLeaderFollowerKg = 0.0;
+    public static final double velocityLeaderFollowerKs = 0.16;
+    public static final double velocityLeaderFollowerKv = 0.095;
+    public static final double velocityLeaderFollowerKa = 0.0008;
+    public static final double velocityLeaderFollowerKp = 0.7;
+    public static final double velocityLeaderFollowerKi = 0.0;
+    public static final double velocityLeaderFollowerKd = 0.0; 
+  }
+
 }

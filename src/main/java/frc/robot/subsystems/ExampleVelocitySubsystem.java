@@ -27,7 +27,6 @@ private final TalonFX velocityMotor;
   private final TalonFXConfiguration velocityMotorConfig;
   final MotionMagicVelocityVoltage m_request = new MotionMagicVelocityVoltage(0.0);
 
-  //private final VoltageOut sysIdControl = new VoltageOut(0);
   private final VoltageOut m_voltReq = new VoltageOut(0.0);
 
   private final SysIdRoutine sysIdRoutine;
@@ -39,9 +38,10 @@ public ExampleVelocitySubsystem(){
     velocityMotor = new TalonFX(VelocityConstants.velocityMotorId);
     velocityMotorConfig = new TalonFXConfiguration();
 
+    //sets gear ratio !!! ANY COMMAND TO MOTOR WILL AFFECT MECHANISM !!! 10 rotation means 10 rotation of the arm/turret/etc
+    velocityMotorConfig.Feedback.SensorToMechanismRatio = (VelocityConstants.gearRatio); //output gear/input gear
+
     //current limits
-    velocityMotorConfig.CurrentLimits.SupplyCurrentLimit = (VelocityConstants.velocitySupplyCurrentLimit); //A current being drawn from battery, distribution of battery current to different motors
-    velocityMotorConfig.CurrentLimits.SupplyCurrentLimitEnable = (true);
     velocityMotorConfig.CurrentLimits.StatorCurrentLimit = (VelocityConstants.velocityStatorCurrentLimit); //A current running through motor
     velocityMotorConfig.CurrentLimits.StatorCurrentLimitEnable = (true);
 
