@@ -82,5 +82,8 @@ public final class Constants {
     public static final double maxAcceleration = 12; // RPS/S may move up to 24
     public static final double maxJerk = 0;
     public static final double currentLimit = 80; 
+    public static final double statorCurrentLimit = 35.0;
+    public static final double maxVelocity = 5000.0;
+    public static final double gearRatio = (1/4);
   }
 }

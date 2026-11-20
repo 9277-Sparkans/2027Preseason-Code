@@ -21,7 +21,6 @@ import edu.wpi.first.wpilibj.sysid.SysIdRoutineLog;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants.VelocityLeaderFollowerConstants;
-import frc.robot.Constants.PositionConstants;
 import frc.robot.Constants.VelocityConstants;
 
 public class ExampleLeaderFollowerVelocitySubsystem extends SubsystemBase{
@@ -35,7 +34,7 @@ public class ExampleLeaderFollowerVelocitySubsystem extends SubsystemBase{
 
 public ExampleLeaderFollowerVelocitySubsystem(){
   //initialization
-  velocityMotor1 = new TalonFX(PositionConstants.positionMotorId);
+  velocityMotor1 = new TalonFX(VelocityLeaderFollowerConstants.velocityMotor1Id);
   velocityMotor2 = new TalonFX(VelocityLeaderFollowerConstants.velocityMotor2Id);
   velocityMotor1Config = new TalonFXConfiguration();
 

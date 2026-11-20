@@ -20,7 +20,6 @@ import edu.wpi.first.wpilibj.sysid.SysIdRoutineLog;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import frc.robot.Constants.PositionConstants;
 import frc.robot.Constants.PositionLeaderFollowerConstants;
 
 public class ExampleLeaderFollowerPositionSubsystem extends SubsystemBase{
@@ -35,30 +34,30 @@ private final TalonFX positionMotor1;
 
 public ExampleLeaderFollowerPositionSubsystem(){
   //initialization
-  positionMotor1 = new TalonFX(PositionConstants.positionMotorId);
+  positionMotor1 = new TalonFX(PositionLeaderFollowerConstants.positionMotor1Id);
   positionMotor2 = new TalonFX(PositionLeaderFollowerConstants.positionMotor2Id);
   positionMotor1Config = new TalonFXConfiguration();
   targetAngle = 0.0;
 
   //current limits
-  positionMotor1Config.CurrentLimits.SupplyCurrentLimit = (PositionConstants.positionSupplyCurrentLimit); //A current being drawn from battery, distribution of battery current to different motors
+  positionMotor1Config.CurrentLimits.SupplyCurrentLimit = (PositionLeaderFollowerConstants.currentLimit); //A current being drawn from battery, distribution of battery current to different motors
   positionMotor1Config.CurrentLimits.SupplyCurrentLimitEnable = (true);
-  positionMotor1Config.CurrentLimits.StatorCurrentLimit = (PositionConstants.positionStatorCurrentLimit); //A current running through motor
+  positionMotor1Config.CurrentLimits.StatorCurrentLimit = (PositionLeaderFollowerConstants.statorCurrentLimit); //A current running through motor
   positionMotor1Config.CurrentLimits.StatorCurrentLimitEnable = (true);
 
   //motion magic maxes
-  positionMotor1Config.MotionMagic.MotionMagicCruiseVelocity = (PositionConstants.positionMaxVelocity); //RPS
-  positionMotor1Config.MotionMagic.MotionMagicAcceleration = (PositionConstants.positionMaxAcceleration); //RPS^2
-  positionMotor1Config.MotionMagic.MotionMagicJerk = (PositionConstants.positionMaxJerk); //RPS^3
+  positionMotor1Config.MotionMagic.MotionMagicCruiseVelocity = (PositionLeaderFollowerConstants.maxVelocity); //RPS
+  positionMotor1Config.MotionMagic.MotionMagicAcceleration = (PositionLeaderFollowerConstants.maxAcceleration); //RPS^2
+  positionMotor1Config.MotionMagic.MotionMagicJerk = (PositionLeaderFollowerConstants.maxJerk); //RPS^3
 
   //tuning values
-  positionMotor1Config.Slot0.kG = PositionConstants.positionKg; //V
-  positionMotor1Config.Slot0.kS = PositionConstants.positionKs; //V
-  positionMotor1Config.Slot0.kV = PositionConstants.positionKv; //V/RPS
-  positionMotor1Config.Slot0.kA = PositionConstants.positionKa; //V/(RPS^2)
-  positionMotor1Config.Slot0.kP = PositionConstants.positionKp; //V/RPS
-  positionMotor1Config.Slot0.kI = PositionConstants.positionKi; //V/rotations
-  positionMotor1Config.Slot0.kD = PositionConstants.positionKd; //V/(RPS^2)
+  positionMotor1Config.Slot0.kG = PositionLeaderFollowerConstants.positionKg; //V
+  positionMotor1Config.Slot0.kS = PositionLeaderFollowerConstants.positionKs; //V
+  positionMotor1Config.Slot0.kV = PositionLeaderFollowerConstants.positionKv; //V/RPS
+  positionMotor1Config.Slot0.kA = PositionLeaderFollowerConstants.positionKa; //V/(RPS^2)
+  positionMotor1Config.Slot0.kP = PositionLeaderFollowerConstants.positionKp; //V/RPS
+  positionMotor1Config.Slot0.kI = PositionLeaderFollowerConstants.positionKi; //V/rotations
+  positionMotor1Config.Slot0.kD = PositionLeaderFollowerConstants.positionKd; //V/(RPS^2)
   //state when motor has no commands
   positionMotor1Config.MotorOutput.NeutralMode = NeutralModeValue.Coast; //spin freely, no added resistance
 
@@ -87,18 +86,18 @@ public ExampleLeaderFollowerPositionSubsystem(){
 //functions
 public void turnPositive() {
 targetAngle += 10.0; //turn 10 degrees
-double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
+double targetPosition = (targetAngle / 360.0 * PositionLeaderFollowerConstants.gearRatio); //convert angle into motor rotations
 positionMotor1.setControl(m_request.withPosition(targetPosition));
 }
 
 public void turnNegative() {
 targetAngle -= 10.0; //turn -10 degrees
-double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
+double targetPosition = (targetAngle / 360.0 * PositionLeaderFollowerConstants.gearRatio); //convert angle into motor rotations
 positionMotor1.setControl(m_request.withPosition(targetPosition));
 }
 
 public void stopTurn() {
-double targetPosition = (targetAngle / 360.0 * PositionConstants.gearRatio); //convert angle into motor rotations
+double targetPosition = (targetAngle / 360.0 * PositionLeaderFollowerConstants.gearRatio); //convert angle into motor rotations
 positionMotor1.setControl(m_request.withPosition(targetPosition));
 }
 
