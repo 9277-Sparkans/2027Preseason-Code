@@ -62,7 +62,6 @@ public final class Constants {
   public static class PositionLeaderFollowerConstants {
     public static final int positionMotor1Id = 32;
     public static final int positionMotor2Id = 33;
-    public static final int encoderId = 40;
 
     public static final double positionLeaderFollowerStatorCurrentLimit = 30.0;
     public static final double gearRatio = (1.0/4.0);
@@ -80,10 +79,9 @@ public final class Constants {
 
   }
 
-  public static class VelocityLeaderFollowerConstants { 
-    public static final int velocityMotor1Id = 32;
-    public static final int velocityMotor2Id = 33; 
-    public static final int encoderId = 41;
+  public static class VelocityLeaderFollowerConstants {
+    public static final int velocityMotor1Id = 34;
+    public static final int velocityMotor2Id = 35; 
 
     public static final double velocityLeaderFollowerStatorCurrentLimit = 40.0;
     public static final double gearRatio = (1.0/4.0);

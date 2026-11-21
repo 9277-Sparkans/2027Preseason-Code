@@ -31,11 +31,15 @@ public class ExampleLeaderFollowerVelocitySubsystem extends SubsystemBase{
   private final VoltageOut m_voltReq = new VoltageOut(0);
   private final SysIdRoutine sysIdRoutine;
 
+  private double vel;
+
 public ExampleLeaderFollowerVelocitySubsystem(){
   //initialization
   velocityMotor1 = new TalonFX(VelocityLeaderFollowerConstants.velocityMotor1Id);
   velocityMotor2 = new TalonFX(VelocityLeaderFollowerConstants.velocityMotor2Id);
   velocityMotor1Config = new TalonFXConfiguration();
+
+  vel = 0.0;
 
   //sets gear ratio !!! ANY COMMAND TO MOTOR WILL AFFECT MECHANISM !!! 10 rotation means 10 rotation of the arm/turret/etc
   velocityMotor1Config.Feedback.SensorToMechanismRatio = (VelocityLeaderFollowerConstants.gearRatio); //output gear/input gear
@@ -82,20 +86,35 @@ public ExampleLeaderFollowerVelocitySubsystem(){
   );
 }
 
-public void spinAtVelocity(double rps){
-    velocityMotor1.setControl(m_request.withVelocity(rps));
+@Override
+public void periodic() {
+  // This method will be called once per scheduler run
+  spinAtVelocity();
+}
 
+//functions
+public void spinAtVelocity(){
+    velocityMotor1.setControl(m_request.withVelocity(vel));
 }
+
+public void increaseVelocity(){
+    vel+= 10.0;
+}
+
+public void decreaseVelocity(){
+    vel-= 10.0;
+}
+
 public void stopSpin(){
-    velocityMotor1.set(0);
+    vel = 0.0;
 }
-public boolean atTargetRPS(double targetRPS, double tolerance){
-    return Math.abs(velocityMotor1.getVelocity().getValueAsDouble() - targetRPS) < tolerance;
-}
+
 public Command sysIdQuasistatic(SysIdRoutine.Direction direction){
     return sysIdRoutine.quasistatic(direction);
 }
+
 public Command sysIdDynamic(SysIdRoutine.Direction direction){
     return sysIdRoutine.dynamic(direction);
 }
+
 }

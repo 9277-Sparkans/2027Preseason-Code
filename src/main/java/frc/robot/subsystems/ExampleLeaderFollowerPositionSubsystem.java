@@ -26,7 +26,7 @@ public class ExampleLeaderFollowerPositionSubsystem extends SubsystemBase{
 private final TalonFX positionMotor1;
   private final TalonFX positionMotor2;
   private final TalonFXConfiguration positionMotor1Config;
-  public double targetAngle;
+  public double targetPosition;
   final MotionMagicVoltage m_request = new MotionMagicVoltage(0.0);
 
   private final VoltageOut m_voltReq = new VoltageOut(0);
@@ -37,7 +37,7 @@ public ExampleLeaderFollowerPositionSubsystem(){
   positionMotor1 = new TalonFX(PositionLeaderFollowerConstants.positionMotor1Id);
   positionMotor2 = new TalonFX(PositionLeaderFollowerConstants.positionMotor2Id);
   positionMotor1Config = new TalonFXConfiguration();
-  targetAngle = 0.0;
+  targetPosition = 0.0;
 
   //sets gear ratio !!! ANY COMMAND TO MOTOR WILL AFFECT MECHANISM !!! 10 rotation means 10 rotation of the arm/turret/etc
   positionMotor1Config.Feedback.SensorToMechanismRatio = (PositionLeaderFollowerConstants.gearRatio); //output gear/input gear
@@ -86,19 +86,16 @@ public ExampleLeaderFollowerPositionSubsystem(){
 
 //functions
 public void turnPositive() {
-targetAngle += 10.0; //turn 10 degrees
-double targetPosition = (targetAngle / 360.0 * PositionLeaderFollowerConstants.gearRatio); //convert angle into motor rotations
+targetPosition += 1.0; //turn 10 degrees
 positionMotor1.setControl(m_request.withPosition(targetPosition));
 }
 
 public void turnNegative() {
-targetAngle -= 10.0; //turn -10 degrees
-double targetPosition = (targetAngle / 360.0 * PositionLeaderFollowerConstants.gearRatio); //convert angle into motor rotations
+targetPosition -= 1.0; //turn -10 degrees
 positionMotor1.setControl(m_request.withPosition(targetPosition));
 }
 
 public void stopTurn() {
-double targetPosition = (targetAngle / 360.0 * PositionLeaderFollowerConstants.gearRatio); //convert angle into motor rotations
 positionMotor1.setControl(m_request.withPosition(targetPosition));
 }
 

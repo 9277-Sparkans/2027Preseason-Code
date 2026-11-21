@@ -31,12 +31,16 @@ private final TalonFX velocityMotor;
 
   private final SysIdRoutine sysIdRoutine;
 
+  private double vel;
+
 
 public ExampleVelocitySubsystem(){
 
     //initialization
     velocityMotor = new TalonFX(VelocityConstants.velocityMotorId);
     velocityMotorConfig = new TalonFXConfiguration();
+
+    vel = 0.0;
 
     //sets gear ratio !!! ANY COMMAND TO MOTOR WILL AFFECT MECHANISM !!! 10 rotation means 10 rotation of the arm/turret/etc
     velocityMotorConfig.Feedback.SensorToMechanismRatio = (VelocityConstants.gearRatio); //output gear/input gear
@@ -81,17 +85,27 @@ public ExampleVelocitySubsystem(){
     );
 }
 
+@Override
+public void periodic() {
+  // This method will be called once per scheduler run
+  spinAtVelocity();
+}
+
 //functions
-public void spinAtVelocity(double rps){
-    velocityMotor.setControl(m_request.withVelocity(rps));
+public void spinAtVelocity(){
+    velocityMotor.setControl(m_request.withVelocity(vel));
+}
+
+public void increaseVelocity(){
+    vel+= 10.0;
+}
+
+public void decreaseVelocity(){
+    vel-= 10.0;
 }
 
 public void stopSpin(){
-    velocityMotor.set(0);
-}
-
-public boolean atTargetRPS(double targetRPS, double tolerance){
-    return Math.abs(velocityMotor.getVelocity().getValueAsDouble() - targetRPS) < tolerance;
+    vel = 0.0;
 }
 
 //sysid commands

@@ -11,6 +11,7 @@ import frc.robot.subsystems.ExampleVelocitySubsystem;
 import frc.robot.subsystems.ExampleLeaderFollowerPositionSubsystem;
 import frc.robot.subsystems.ExampleLeaderFollowerVelocitySubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandJoystick;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -59,6 +60,23 @@ public class RobotContainer {
     joystick.x().onTrue(examplePositionSubsystem.turnNegativeCommand())
                 .onFalse(examplePositionSubsystem.stopTurnCommand());
 
+    //Example velocity controls
+    joystick.povUp().onTrue(Commands.runOnce(() -> exampleVelocitySubsystem.increaseVelocity()));
+    joystick.povDown().onTrue(Commands.runOnce(() -> exampleVelocitySubsystem.decreaseVelocity()));
+    joystick.a().onTrue(Commands.runOnce(() -> exampleVelocitySubsystem.stopSpin()));
+
+    // Example leader follower positional controls
+    joystick.leftTrigger().onTrue(exampleLeaderFollowerPositionSubsystem.turnPositiveCommand())
+                .onFalse(exampleLeaderFollowerPositionSubsystem.stopTurnCommand());
+    joystick.rightTrigger().onTrue(exampleLeaderFollowerPositionSubsystem.turnNegativeCommand())
+                .onFalse(exampleLeaderFollowerPositionSubsystem.stopTurnCommand());
+
+    //Example leader follower velocity controls
+    joystick.leftBumper().onTrue(Commands.runOnce(() -> exampleLeaderFollowerVelocitySubsystem.increaseVelocity()));
+    joystick.rightBumper().onTrue(Commands.runOnce(() -> exampleLeaderFollowerVelocitySubsystem.decreaseVelocity()));
+    joystick.y().onTrue(Commands.runOnce(() -> exampleLeaderFollowerVelocitySubsystem.stopSpin()));
+
+
     //run sysid routines, run each exactly once in a log
     joystick.start().and(joystick.povUp()).whileTrue(examplePositionSubsystem.sysIdQuasistatic(SysIdRoutine.Direction.kForward));
     joystick.start().and(joystick.povDown()).whileTrue(examplePositionSubsystem.sysIdQuasistatic(SysIdRoutine.Direction.kReverse));
@@ -72,7 +90,7 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    // An example command will be run in autonomous
+  //   // An example command will be run in autonomous
     return Autos.exampleAuto(examplePositionSubsystem);
   }
 }

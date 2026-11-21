@@ -27,7 +27,7 @@ public class ExamplePositionSubsystem extends SubsystemBase {
 
   private final TalonFX positionMotor;
   private final TalonFXConfiguration positionMotorConfig;
-  public double targetAngle;
+  public double targetPosition;
   final MotionMagicVoltage m_request = new MotionMagicVoltage(0.0);
 
   private final VoltageOut m_voltReq = new VoltageOut(0);
@@ -38,7 +38,7 @@ public class ExamplePositionSubsystem extends SubsystemBase {
     //initialization
     positionMotor = new TalonFX(PositionConstants.positionMotorId);
     positionMotorConfig = new TalonFXConfiguration();
-    targetAngle = 0.0;
+    targetPosition = 0.0;
 
     //sets gear ratio !!! ANY COMMAND TO MOTOR WILL AFFECT MECHANISM !!! 10 rotation means 10 rotation of the arm/turret/etc
     positionMotorConfig.Feedback.SensorToMechanismRatio = (PositionConstants.gearRatio); //output gear/input gear
@@ -97,17 +97,17 @@ public void simulationPeriodic() {
 
 //functions
 public void turnPositive() {
-  targetAngle += 10.0; //turn 10 degrees
-  positionMotor.setControl(m_request.withPosition(targetAngle));
+  targetPosition += 10.0; //turn 10 degrees
+  positionMotor.setControl(m_request.withPosition(targetPosition));
 }
 
 public void turnNegative() {
-  targetAngle -= 10.0; //turn -10 degrees
-  positionMotor.setControl(m_request.withPosition(targetAngle));
+  targetPosition -= 10.0; //turn -10 degrees
+  positionMotor.setControl(m_request.withPosition(targetPosition));
 }
 
 public void stopTurn() {
-  positionMotor.setControl(m_request.withPosition(targetAngle));
+  positionMotor.setControl(m_request.withPosition(targetPosition));
 }
 
 //commands calling functions
