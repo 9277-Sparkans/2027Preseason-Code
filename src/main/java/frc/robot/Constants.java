@@ -98,4 +98,24 @@ public final class Constants {
     public static final double velocityLeaderFollowerKd = 0.0; 
   }
 
+  public static class DifferentialConstants {
+    public static final int differentialMotorId1 = 36;
+    public static final int differentialMotorId2 = 37;
+
+    public static final double differentialStatorCurrentLimit = 40.0;
+    public static final double gearRatio = (1.0/4.0); //output gear/input gear
+    public static final double differentialMaxVelocity = 100.0;
+    public static final double differentialMaxAcceleration = 1000.0;
+    public static final double differentialMaxJerk = 10000.0;
+    
+    public static final double differentialKg = 0.0; // V overcome gravity
+    public static final double differentialKs = 0.05; //V overcome static friction
+    public static final double differentialKv = 0.1; //V/RPS output per unit target velocity
+    public static final double differentialKa = 0.005; //V/(RPS/s) output per unit of acceleration
+    public static final double differentialKp = 0.03; // V/RPS output per unit of error
+    public static final double differentialKi = 0.0; // V/rot output per unit integrated error (keep at zero)
+    public static final double differentialKd = 0.0; //V/(RPS^2) output per unit error derivative (keep at zero or at least very low)
+
+   }
+
 }
